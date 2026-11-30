@@ -11,6 +11,7 @@ import { customRulesFor, customTriggers, matchCustomRule } from './custom.ts';
 import type { CustomRule } from './custom.ts';
 import { capitalizeInsert, isLowercaseLetter, startsSentence, urlStart } from './capitalize.ts';
 import { RULES, matchRule } from './rules.ts';
+import { primeFor } from './primes.ts';
 import { quoteDashRule } from './quote-dashes.ts';
 import type { RuleGroup } from './rules.ts';
 import { APOSTROPHE, conventionFor } from './settings.ts';
@@ -125,6 +126,10 @@ function ruleCandidateFor(
   const lineBefore = before.slice(before.lastIndexOf('\n') + 1);
 
   if (typed === '"' || typed === "'") {
+    const prime = primeFor(lineBefore, typed, settings);
+    if (prime) {
+      return { kind: 'replace', from: pos, to: pos, insert: prime.insert, literal: prime.literal, rule: 'prime' };
+    }
     return (
       quoteAction(before, after, typed, settings, convention) ??
       customAction(before, after, lineBefore, typed, settings)

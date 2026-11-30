@@ -63,6 +63,8 @@ const ko: Messages = {
   'setting.wrapSelection.desc': '텍스트를 선택하고 따옴표를 입력하면, 텍스트를 바꾸는 대신 둥근 따옴표로 감쌉니다.',
   'setting.dashes.name': '대시',
   'setting.dashes.desc': '--는 –로, ---는 —로 바뀝니다.',
+  'setting.primeMarks.name': '숫자 뒤의 프라임 기호',
+  'setting.primeMarks.desc': '숫자 바로 뒤에 입력한 곧은 따옴표를 프라임 기호로 바꿉니다. 5\'10"는 5′10″가 됩니다(피트와 인치, 분과 초). 같은 줄에서 연 인용을 닫는 따옴표는 그대로 따옴표입니다. 기본값은 꺼짐이며, 1990\'s에서는 백스페이스를 한 번 눌러 아포스트로피로 되돌립니다.',
   'setting.dashesInQuotes.name': '인용문 단독 줄의 대시',
   'setting.dashesInQuotes.desc': '인용문이나 콜아웃 줄에 -- 또는 ---만 있으면(>--) – 또는 —로 바꿉니다. 인용문을 대시로 끝낼 때 씁니다. 그 자리의 하이픈 줄은 가로줄이나 제목 밑줄일 수 있어서 기본값은 꺼짐입니다. 인용문 밖의 줄, 표의 행, 속성은 바뀌지 않으며, 바로 다음에 백스페이스를 누르면 하이픈으로 돌아갑니다.',
   'setting.statusBar.name': '상태 표시줄에 표시',

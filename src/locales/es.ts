@@ -67,6 +67,8 @@ const es: Messages = {
   'setting.wrapSelection.desc': 'Con texto seleccionado, escribir una comilla pone comillas tipográficas alrededor en lugar de reemplazarlo.',
   'setting.dashes.name': 'Rayas',
   'setting.dashes.desc': '-- se convierte en – y --- en —.',
+  'setting.primeMarks.name': 'Marcas de prima tras un número',
+  'setting.primeMarks.desc': 'Convierte una comilla recta escrita justo después de una cifra en una marca de prima: 5\'10" pasa a 5′10″ (pies y pulgadas, minutos y segundos). Una comilla que cierra una cita abierta en la misma línea sigue siendo comilla. Desactivado de fábrica; en 1990\'s, pulsa Retroceso una vez para recuperar el apóstrofo.',
   'setting.dashesInQuotes.name': 'Rayas en una línea de cita sola',
   'setting.dashesInQuotes.desc': 'Convierte un -- o --- solo en una línea de cita o callout (>--) en – o —, para cerrar una cita con una raya. Desactivado de fábrica, porque ahí una línea de guiones puede ser una línea horizontal o el subrayado de un título. Las líneas fuera de citas, las filas de tabla y las propiedades nunca cambian, y Retroceso justo después devuelve los guiones.',
   'setting.statusBar.name': 'Mostrar en la barra de estado',

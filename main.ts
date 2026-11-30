@@ -634,6 +634,7 @@ const keepsOutNote = () => ({ name: t('setting.keepsOut.name'), desc: t('setting
 const TOGGLE_KEYS = [
   'smartApostrophes',
   'skipClosingQuote',
+  'primeMarks',
   'dashes',
   'dashesInQuotes',
   'ellipsis',
