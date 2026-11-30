@@ -61,6 +61,8 @@ const zh: Messages = {
   'setting.wrapSelection.desc': '选中文本后输入引号，会在文本两侧加上弯引号，而不是替换该文本。',
   'setting.dashes.name': '破折号',
   'setting.dashes.desc': '-- 变为 –，--- 变为 —。',
+  'setting.primeMarks.name': '数字后的撇号标记',
+  'setting.primeMarks.desc': '紧跟数字输入的直引号会变成撇号标记：5\'10" 变成 5′10″（英尺和英寸、分和秒）。关闭同一行中已打开引文的引号仍是引号。默认关闭；在 1990\'s 中按一次退格键即可恢复撇号。',
   'setting.dashesInQuotes.name': '引用中单独一行的破折号',
   'setting.dashesInQuotes.desc': '引用或标注块中只有 -- 或 --- 的一行（>--）会变成 – 或 —，用来以破折号结束引文。默认关闭，因为那里的一行连字符可能是水平线或标题下划线。引用以外的行、表格行和属性永远不会改动，紧接着按退格键会恢复连字符。',
   'setting.statusBar.name': '在状态栏中显示',

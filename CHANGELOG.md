@@ -4,6 +4,10 @@ The release workflow uses the section named after the version being released
 as the release description, so every version needs one. `npm version <x.y.z>`
 renames the `Unreleased` heading below to that version.
 
+## 0.10.0
+
+- Option: prime marks after numbers. A straight quote typed right after a digit becomes ′ or ″, so 5'10" gives 5′10″ (feet and inches, minutes and seconds); a quote that closes a quotation opened on the same line stays a quote. Off by default, typing only.
+
 ## 0.9.0
 
 - Option: a lone `--` or `---` on a quote or callout line, such as `>--` at the end of a quotation, becomes an en or em dash. Off by default; lines outside quotes, tables and front matter are unchanged (#37).
