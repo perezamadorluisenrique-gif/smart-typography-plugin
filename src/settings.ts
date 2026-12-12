@@ -136,6 +136,8 @@ export interface SmartTypographySettings extends HintSettings {
   dashes: boolean;
   /** `>--` on a quote or callout line of its own becomes `>–` (and `>---` `>—`). Off by default. See `quote-dashes.ts`. */
   dashesInQuotes: boolean;
+  /** A straight quote right after a digit becomes a prime mark: 5'10" -> 5′10″. Off by default. See `primes.ts`. */
+  primeMarks: boolean;
   /** `...` -> `…`. */
   ellipsis: boolean;
   /** `->` `<-` `<->` `=>` and friends. */
@@ -169,6 +171,7 @@ export const DEFAULT_SETTINGS: SmartTypographySettings = {
   smartApostrophes: true,
   dashes: true,
   dashesInQuotes: false,
+  primeMarks: false,
   ellipsis: true,
   arrows: true,
   mathSymbols: true,

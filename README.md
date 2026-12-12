@@ -50,6 +50,15 @@ Each group has its own switch in settings.
 leftwards double arrow. With mathematical symbols on it gives `≤`, and
 `<==` still reaches `⇐`. With them off, `<=` gives `⇐`.
 
+## Prime marks after numbers
+
+Off by default. With **Prime marks after numbers** on, a straight quote typed
+right after a digit becomes a prime mark: `5'10"` gives 5′10″, `12"` gives
+12″. A quote that closes a quotation you opened on the same line stays a
+quote (`"I have 5"` keeps its closing quote). It works while typing only, not
+with *Apply typography*, and Backspace puts the quote back; in `1990's` press
+it once to get the apostrophe.
+
 ## Capitals, Tab and wrapping
 
 Three more helpers, all in settings and all safe to ignore:

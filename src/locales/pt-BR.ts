@@ -67,6 +67,8 @@ const ptBR: Messages = {
   'setting.wrapSelection.desc': 'Com texto selecionado, digitar uma aspa coloca aspas tipográficas ao redor em vez de substituí-lo.',
   'setting.dashes.name': 'Travessões',
   'setting.dashes.desc': '-- vira – e --- vira —.',
+  'setting.primeMarks.name': 'Sinais de linha depois de números',
+  'setting.primeMarks.desc': 'Transforma uma aspa reta digitada logo depois de um dígito em um sinal de linha: 5\'10" vira 5′10″ (pés e polegadas, minutos e segundos). Uma aspa que fecha uma citação aberta na mesma linha continua sendo aspa. Desativado por padrão; em 1990\'s, aperte Backspace uma vez para recuperar o apóstrofo.',
   'setting.dashesInQuotes.name': 'Travessões numa linha de citação sozinha',
   'setting.dashesInQuotes.desc': 'Transforma um -- ou --- sozinho numa linha de citação ou callout (>--) em – ou —, para fechar uma citação com um travessão. Desativado por padrão, porque ali uma linha de hifens pode ser uma linha horizontal ou o sublinhado de um título. Linhas fora de citações, linhas de tabela e propriedades nunca mudam, e Backspace logo depois devolve os hifens.',
   'setting.statusBar.name': 'Mostrar na barra de status',

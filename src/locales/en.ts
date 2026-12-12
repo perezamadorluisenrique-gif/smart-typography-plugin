@@ -70,6 +70,8 @@ const en = {
   'setting.wrapSelection.desc': 'With text selected, typing a quote puts curly quotes around it instead of replacing it.',
   'setting.dashes.name': 'Dashes',
   'setting.dashes.desc': 'Turns -- into – and --- into —.',
+  'setting.primeMarks.name': 'Prime marks after numbers',
+  'setting.primeMarks.desc': 'Turns a straight quote typed right after a digit into a prime mark, so 5\'10" becomes 5′10″ (feet and inches, minutes and seconds). A quote that closes a quotation you opened on the same line stays a quote. Off by default; in 1990\'s, press backspace once to put the apostrophe back.',
   'setting.dashesInQuotes.name': 'Lone dashes in quotes and callouts',
   'setting.dashesInQuotes.desc': 'Turns a lone -- or --- on a quote or callout line (>--) into – or —, for a dash that ends a quotation. Off by default, because there a line of hyphens can be a horizontal rule or a heading underline. Lines outside quotes, table rows and front matter are never changed, and pressing backspace right after puts the hyphens back.',
   'setting.statusBar.name': 'Show in the status bar',

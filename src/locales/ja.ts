@@ -64,6 +64,8 @@ const ja: Messages = {
   'setting.wrapSelection.desc': 'テキストを選択して引用符を入力すると、置き換えずにスマート引用符で囲みます。',
   'setting.dashes.name': 'ダッシュ',
   'setting.dashes.desc': '-- を – に、--- を — にします。',
+  'setting.primeMarks.name': '数字の後のプライム記号',
+  'setting.primeMarks.desc': '数字のすぐ後に入力したまっすぐな引用符をプライム記号にします。5\'10" は 5′10″ になります（フィートとインチ、分と秒）。同じ行で開いた引用を閉じる引用符は引用符のままです。既定はオフ。1990\'s では Backspace を一度押すとアポストロフィに戻ります。',
   'setting.dashesInQuotes.name': '引用だけの行のダッシュ',
   'setting.dashesInQuotes.desc': '引用やコールアウトの行に -- や --- だけを書いたとき（>--）、– や — にします。引用をダッシュで締めたいときに使います。そこでのハイフンだけの行は水平線や見出しの下線にもなるため、既定ではオフです。引用の外の行、表の行、プロパティは変更されず、直後の Backspace でハイフンに戻ります。',
   'setting.statusBar.name': 'ステータスバーに表示',

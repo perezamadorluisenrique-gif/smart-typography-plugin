@@ -70,6 +70,8 @@ const fr: Messages = {
     'Avec du texte sélectionné, saisir un guillemet place des guillemets typographiques autour au lieu de remplacer le texte.',
   'setting.dashes.name': 'Tirets',
   'setting.dashes.desc': '-- devient – et --- devient —.',
+  'setting.primeMarks.name': 'Signes prime après un nombre',
+  'setting.primeMarks.desc': 'Transforme un guillemet droit tapé juste après un chiffre en signe prime : 5\'10" devient 5′10″ (pieds et pouces, minutes et secondes). Un guillemet qui ferme une citation ouverte sur la même ligne reste un guillemet. Désactivé par défaut ; dans 1990\'s, appuyez une fois sur Retour arrière pour retrouver l’apostrophe.',
   'setting.dashesInQuotes.name': 'Tirets sur une ligne de citation seule',
   'setting.dashesInQuotes.desc': 'Transforme un -- ou --- seul sur une ligne de citation ou de callout (>--) en – ou —, pour terminer une citation par un tiret. Désactivé par défaut, car à cet endroit une ligne de traits d’union peut être une ligne horizontale ou le soulignement d’un titre. Les lignes hors citation, les lignes de tableau et les propriétés ne changent jamais, et Retour arrière juste après rend les traits d’union.',
   'setting.statusBar.name': 'Afficher dans la barre d’état',

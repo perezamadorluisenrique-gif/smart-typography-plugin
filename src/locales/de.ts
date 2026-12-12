@@ -69,6 +69,8 @@ const de: Messages = {
     'Wenn Text ausgewählt ist, setzt das Tippen eines Anführungszeichens typografische Anführungszeichen darum, statt den Text zu ersetzen.',
   'setting.dashes.name': 'Striche',
   'setting.dashes.desc': '-- wird zu – und --- wird zu —.',
+  'setting.primeMarks.name': 'Strichzeichen nach Zahlen',
+  'setting.primeMarks.desc': 'Macht aus einem geraden Anführungszeichen direkt nach einer Ziffer ein Strichzeichen: 5\'10" wird zu 5′10″ (Fuß und Zoll, Minuten und Sekunden). Ein Zeichen, das ein in derselben Zeile geöffnetes Zitat schließt, bleibt ein Anführungszeichen. Standardmäßig aus; bei 1990\'s einmal Rücktaste drücken, um den Apostroph zurückzuholen.',
   'setting.dashesInQuotes.name': 'Striche in einer eigenen Zitatzeile',
   'setting.dashesInQuotes.desc': 'Macht aus einem alleinstehenden -- oder --- in einer Zitat- oder Callout-Zeile (>--) ein – oder —, für einen Strich am Ende eines Zitats. Standardmäßig aus, weil eine Zeile aus Bindestrichen dort eine horizontale Linie oder die Unterstreichung einer Überschrift sein kann. Zeilen außerhalb von Zitaten, Tabellenzeilen und Eigenschaften bleiben immer unverändert, und Rücktaste direkt danach stellt die Bindestriche wieder her.',
   'setting.statusBar.name': 'In der Statusleiste anzeigen',
