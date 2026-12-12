@@ -4,6 +4,10 @@ The release workflow uses the section named after the version being released
 as the release description, so every version needs one. `npm version <x.y.z>`
 renames the `Unreleased` heading below to that version.
 
+## 0.11.0
+
+- Optional, static Pro tip after changing the quotation marks. Turn it off with Show Pro tips.
+
 ## 0.10.0
 
 - Option: prime marks after numbers. A straight quote typed right after a digit becomes ′ or ″, so 5'10" gives 5′10″ (feet and inches, minutes and seconds); a quote that closes a quotation opened on the same line stays a quote. Off by default, typing only.
