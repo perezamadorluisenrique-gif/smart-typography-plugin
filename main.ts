@@ -1,5 +1,5 @@
-import { App, FuzzySuggestModal, Menu, Modal, Notice, Plugin, PluginSettingTab, Setting, editorInfoField, getIcon } from 'obsidian';
-import type { Editor, FileManager, SettingDefinitionItem, TFile } from 'obsidian';
+import { App, FuzzySuggestModal, Menu, Modal, Notice, Plugin, PluginSettingTab, Setting, TFile, TFolder, editorInfoField, getIcon } from 'obsidian';
+import type { ButtonComponent, Editor, FileManager, SettingDefinitionItem } from 'obsidian';
 import { Prec, StateEffect, StateField } from '@codemirror/state';
 import type { Extension } from '@codemirror/state';
 import { EditorView, ViewPlugin, keymap } from '@codemirror/view';
@@ -8,6 +8,8 @@ import type { ViewUpdate } from '@codemirror/view';
 
 import { protectedRegionAt } from './src/context.ts';
 import { changesBetween, typographize } from './src/apply.ts';
+import { MAX_UNDO_CHARS, parseUndo, planNote, restoreText, skipReason, toUndoBatch, undoSize } from './src/batch.ts';
+import type { NotePlan, UndoBatch } from './src/batch.ts';
 import type { TextChange } from './src/apply.ts';
 import { curlComposedQuotes } from './src/compose.ts';
 import { revertFor } from './src/revert.ts';
@@ -113,6 +115,20 @@ export default class SmartTypographyPlugin extends Plugin {
       name: t('command.applyToText'),
       icon: iconOr('wand-sparkles', 'wand-2'),
       editorCallback: (editor, ctx) => this.applyToText(editor, ctx.file),
+    });
+
+    this.addCommand({
+      id: 'fix-many-notes',
+      name: t('command.fixMany'),
+      icon: iconOr('wand-sparkles', 'wand-2'),
+      callback: () => new FixManyModal(this.app, this).open(),
+    });
+
+    this.addCommand({
+      id: 'undo-fix-many-notes',
+      name: t('command.undoFixMany'),
+      icon: 'undo-2',
+      callback: () => void this.undoBatch(),
     });
 
     // Right-click on selected text: the same command, where the hand already is.
@@ -268,6 +284,97 @@ export default class SmartTypographyPlugin extends Plugin {
       changes: changes.map((c) => ({ from: editor.offsetToPos(c.from), to: editor.offsetToPos(c.to), text: c.insert })),
     });
     new Notice(changes.length === 1 ? t('notice.changedLines.one') : t('notice.changedLines.other', { count: changes.length }));
+  }
+
+
+  /** The note at `path`, or null (older Obsidian versions have no getFileByPath). */
+  private fileAt(path: string): TFile | null {
+    const file = this.app.vault.getAbstractFileByPath(path);
+    return file instanceof TFile ? file : null;
+  }
+
+  /** Where the last batch is kept so it can be undone (next to data.json; the vault's plugin folder). */
+  private undoPath(): string {
+    return `${this.manifest.dir ?? ''}/undo.json`;
+  }
+
+  /** The plan for every note of `scope` (a folder path, or '' for the vault) that typography would change. */
+  async scanNotes(scope: string, onProgress: (done: number, total: number) => void): Promise<{ plans: NotePlan[]; skipped: number; total: number }> {
+    const files = this.app.vault
+      .getMarkdownFiles()
+      .filter((f) => scope === '' || f.path.startsWith(scope + '/'));
+    const plans: NotePlan[] = [];
+    let skipped = 0;
+    for (let i = 0; i < files.length; i++) {
+      const file = files[i];
+      const text = await this.app.vault.cachedRead(file);
+      const settings = this.settingsFor(file);
+      if (skipReason(file.path, text, settings) !== null) skipped++;
+      else {
+        const plan = planNote(file.path, text, settings);
+        if (plan) plans.push(plan);
+      }
+      if (i % 40 === 39) {
+        onProgress(i + 1, files.length);
+        await new Promise((resolve) => window.setTimeout(resolve, 0));
+      }
+    }
+    return { plans, skipped, total: files.length };
+  }
+
+  /** Writes the chosen plans. A note edited since the scan is left alone. */
+  async applyPlans(plans: NotePlan[]): Promise<void> {
+    const done: NotePlan[] = [];
+    let edited = 0;
+    for (const plan of plans) {
+      const file = this.fileAt(plan.path);
+      if (!file) {
+        edited++;
+        continue;
+      }
+      // Only a note that still reads exactly as scanned is written.
+      if ((await this.app.vault.read(file)) === plan.original) {
+        await this.app.vault.modify(file, plan.result);
+        done.push(plan);
+      } else edited++;
+    }
+    if (done.length > 0) await this.app.vault.adapter.write(this.undoPath(), JSON.stringify(toUndoBatch(done, Date.now())));
+    new Notice(
+      t('notice.batchDone', { count: done.length }) + (edited > 0 ? ' ' + t('notice.batchEdited', { count: edited }) : ''),
+    );
+  }
+
+  /** Puts the last batch back, note by note; a note edited since is never overwritten. */
+  private async undoBatch(): Promise<void> {
+    const adapter = this.app.vault.adapter;
+    const path = this.undoPath();
+    let batch: UndoBatch | null = null;
+    try {
+      if (await adapter.exists(path)) batch = parseUndo(JSON.parse(await adapter.read(path)) as unknown);
+    } catch {
+      batch = null;
+    }
+    if (!batch) {
+      new Notice(t('notice.undoNothing'));
+      return;
+    }
+    let restored = 0;
+    let kept = 0;
+    for (const entry of batch.entries) {
+      const file = this.fileAt(entry.path);
+      if (!file) {
+        kept++;
+        continue;
+      }
+      const back = restoreText(await this.app.vault.read(file), entry);
+      if (back === null) kept++;
+      else {
+        await this.app.vault.modify(file, back);
+        restored++;
+      }
+    }
+    await adapter.remove(path);
+    new Notice(t('notice.undoDone', { count: restored }) + (kept > 0 ? ' ' + t('notice.undoKept', { count: kept }) : ''));
   }
 
   /** Writes (or, for null, removes) the note's `typography-quotes` property. */
@@ -1073,6 +1180,115 @@ class PresetModal extends Modal {
 interface QuotesChoice {
   label: string;
   value: QuoteStyleId | null;
+}
+
+/** The window behind "Fix many notes": pick a folder, see what would change, tick the notes, apply. */
+class FixManyModal extends Modal {
+  private plans: NotePlan[] = [];
+  private chosen = new Set<string>();
+  private folder = '';
+
+  constructor(
+    app: App,
+    private plugin: SmartTypographyPlugin,
+  ) {
+    super(app);
+  }
+
+  onOpen(): void {
+    this.setTitle(t('batch.title'));
+    this.render(null);
+  }
+
+  onClose(): void {
+    this.contentEl.empty();
+  }
+
+  private render(summary: { skipped: number; total: number } | null, progress?: string): void {
+    const el = this.contentEl;
+    el.empty();
+    el.createEl('p', { text: t('batch.intro') });
+    const folders = this.app.vault
+      .getAllLoadedFiles()
+      .filter((f): f is TFolder => f instanceof TFolder)
+      .map((f) => f.path)
+      .filter((p) => p !== '/')
+      .sort((a, b) => a.localeCompare(b));
+    new Setting(el)
+      .setName(t('batch.scope'))
+      .addDropdown((dd) => {
+        dd.addOption('', t('batch.wholeVault'));
+        for (const f of folders) dd.addOption(f, f);
+        dd.setValue(this.folder).onChange((v) => (this.folder = v));
+      })
+      .addButton((b) =>
+        b
+          .setButtonText(t('batch.find'))
+          .setCta()
+          .onClick(() => void this.scan()),
+      );
+    if (progress) el.createEl('p', { text: progress, cls: 'typography-batch-note' });
+    if (!summary) return;
+
+    const lines = this.plans.reduce((n, p) => n + p.lines.length, 0);
+    el.createEl('p', { text: t('batch.summary', { notes: this.plans.length, lines, total: summary.total, skipped: summary.skipped }) });
+    if (this.plans.length === 0) return;
+
+    let applyButton: ButtonComponent | null = null;
+    const isTooBig = () => undoSize(this.plans.filter((p) => this.chosen.has(p.path))) > MAX_UNDO_CHARS;
+    const refreshApply = () => {
+      if (applyButton) {
+        applyButton.setButtonText(t('batch.apply', { count: this.chosen.size }));
+        applyButton.buttonEl.disabled = this.chosen.size === 0 || isTooBig();
+      }
+      warning.toggle(isTooBig());
+    };
+    const list = el.createDiv({ cls: 'typography-batch-list' });
+    for (const plan of this.plans) {
+      const row = list.createEl('details', { cls: 'typography-batch-row' });
+      const head = row.createEl('summary');
+      const box = head.createEl('input', { type: 'checkbox' });
+      box.checked = this.chosen.has(plan.path);
+      box.addEventListener('click', (e) => e.stopPropagation());
+      box.addEventListener('change', () => {
+        if (box.checked) this.chosen.add(plan.path);
+        else this.chosen.delete(plan.path);
+        refreshApply();
+      });
+      head.createSpan({ text: ` ${plan.path} (${plan.lines.length})` });
+      for (const change of plan.lines.slice(0, 15)) {
+        const diff = row.createDiv({ cls: 'typography-batch-diff' });
+        diff.createDiv({ text: `− ${change.before}`, cls: 'typography-batch-before' });
+        diff.createDiv({ text: `+ ${change.after}`, cls: 'typography-batch-after' });
+      }
+      if (plan.lines.length > 15) row.createEl('p', { text: t('batch.more', { count: plan.lines.length - 15 }) });
+    }
+
+    const warning = el.createEl('p', { text: t('batch.tooBig'), cls: 'mod-warning' });
+    new Setting(el)
+      .setDesc(t('batch.undoHint'))
+      .addButton((b) =>
+        (applyButton = b)
+          .setButtonText(t('batch.apply', { count: this.chosen.size }))
+          .setCta()
+          .onClick(() => {
+            const picked = this.plans.filter((p) => this.chosen.has(p.path));
+            this.close();
+            void this.plugin.applyPlans(picked);
+          }),
+      );
+    refreshApply();
+  }
+
+  private async scan(): Promise<void> {
+    this.render(null, t('batch.scanning'));
+    const { plans, skipped, total } = await this.plugin.scanNotes(this.folder, (done, all) =>
+      this.render(null, t('batch.progress', { done, total: all })),
+    );
+    this.plans = plans;
+    this.chosen = new Set(plans.map((p) => p.path));
+    this.render({ skipped, total });
+  }
 }
 
 /** The picker behind "Set quotation marks for this note…". */

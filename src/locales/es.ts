@@ -103,7 +103,7 @@ const es: Messages = {
   'setting.folderStatus.name': 'Carpetas en uso',
   'setting.proHints.name': 'Mostrar consejos de Pro',
   'setting.proHints.desc': 'De vez en cuando, una línea sobre Typography Pro (de pago) justo donde ayudaría, como mucho una vez cada 14 días en cada sitio. Texto fijo: sin red y sin seguimiento.',
-  'proHint.profile': '¿Escribes en más de un idioma? Typography Pro da a cada carpeta o nota su propio perfil tipográfico, con las rayas de diálogo del español y del francés, y corrige carpetas enteras de una vez.',
+  'proHint.profile': '¿Escribes en más de un idioma? Typography Pro da a cada carpeta o nota su propio perfil tipográfico, con las rayas de diálogo del español y del francés.',
   'proHint.more': 'Más información',
   'proHint.off': 'No volver a mostrar',
   'setting.rulesStatus.name': 'Reglas en uso',
@@ -159,6 +159,27 @@ const es: Messages = {
   'modal.quotes.placeholder': 'Comillas de esta nota',
   'modal.quotes.follow': 'Seguir la carpeta y el ajuste global (quitar la propiedad)',
   'modal.quotes.straight': 'Comillas rectas (desactivado)',
+
+  // Fix many notes
+  'command.fixMany': 'Arreglar la tipografía de muchas notas…',
+  'command.undoFixMany': 'Deshacer el último «Arreglar la tipografía de muchas notas»',
+  'notice.batchDone': 'Tipografía: {count} notas arregladas.',
+  'notice.batchEdited': '{count} se editaron después del análisis y no se tocaron.',
+  'notice.undoNothing': 'Tipografía: no hay ningún lote que deshacer.',
+  'notice.undoDone': 'Tipografía: {count} notas restauradas.',
+  'notice.undoKept': '{count} se editaron después y se dejaron como están.',
+  'batch.title': 'Arreglar la tipografía de muchas notas',
+  'batch.intro': 'Elige una carpeta o toda la bóveda, mira qué cambiaría, desmarca las notas que no quieras y aplica. El código, el frontmatter, los enlaces, las URL y las fórmulas nunca se tocan. Puedes deshacer todo el lote.',
+  'batch.scope': 'Dónde mirar',
+  'batch.wholeVault': 'Toda la bóveda',
+  'batch.find': 'Buscar cambios',
+  'batch.scanning': 'Revisando tus notas…',
+  'batch.progress': 'Revisadas {done} de {total} notas…',
+  'batch.summary': 'Cambiarían {notes} notas ({lines} líneas). {total} notas revisadas, {skipped} omitidas (tipografía desactivada o carpeta excluida).',
+  'batch.more': '…y {count} líneas más.',
+  'batch.tooBig': 'Es demasiado texto para guardarlo y poder deshacer. Elige una carpeta más pequeña.',
+  'batch.undoHint': 'Se deshace con el comando «Deshacer el último Arreglar la tipografía de muchas notas».',
+  'batch.apply': 'Aplicar a {count} notas',
 };
 
 export default es;

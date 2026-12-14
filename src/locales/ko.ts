@@ -97,7 +97,7 @@ const ko: Messages = {
   'setting.folderStatus.name': '사용 중인 폴더',
   'setting.proHints.name': 'Pro 팁 표시',
   'setting.proHints.desc': '가끔, 도움이 될 만한 자리에서 Typography Pro(유료)에 대한 한 줄을 보여 줍니다. 자리마다 14일에 한 번까지. 고정 텍스트이며 네트워크도 추적도 없습니다.',
-  'proHint.profile': '여러 언어로 글을 쓰시나요? Typography Pro는 폴더나 노트마다 고유한 조판 프로필을 지정하고, 스페인어와 프랑스어 대화 대시를 지원하며, 폴더 전체를 한 번에 고칩니다.',
+  'proHint.profile': '여러 언어로 글을 쓰시나요? Typography Pro는 폴더나 노트마다 고유한 조판 프로필을 지정하고, 스페인어와 프랑스어 대화 대시를 지원하며.',
   'proHint.more': '자세히 보기',
   'proHint.off': '다시 표시 안 함',
   'setting.rulesStatus.name': '사용 중인 규칙',
@@ -152,6 +152,27 @@ const ko: Messages = {
   'modal.quotes.placeholder': '이 노트의 따옴표',
   'modal.quotes.follow': '폴더별 설정과 전체 설정 따르기(속성 제거)',
   'modal.quotes.straight': '곧은 따옴표(끔)',
+
+  // Fix many notes
+  'command.fixMany': 'Fix typography in many notes…',
+  'command.undoFixMany': 'Undo the last “Fix typography in many notes”',
+  'notice.batchDone': 'Typography: fixed {count} notes.',
+  'notice.batchEdited': '{count} were edited since the scan and were left alone.',
+  'notice.undoNothing': 'Typography: there is no batch to undo.',
+  'notice.undoDone': 'Typography: restored {count} notes.',
+  'notice.undoKept': '{count} were edited since and were left as they are.',
+  'batch.title': 'Fix typography in many notes',
+  'batch.intro': 'Pick a folder or the whole vault, look at what would change, untick any note you want to skip, then apply. Code, front matter, links, URLs and math are never touched. You can undo the whole batch.',
+  'batch.scope': 'Where to look',
+  'batch.wholeVault': 'Whole vault',
+  'batch.find': 'Find changes',
+  'batch.scanning': 'Looking at your notes…',
+  'batch.progress': 'Looked at {done} of {total} notes…',
+  'batch.summary': '{notes} notes would change ({lines} lines). {total} notes looked at, {skipped} skipped (typography off or excluded folder).',
+  'batch.more': '…and {count} more lines.',
+  'batch.tooBig': 'This is too much text to keep for undo. Choose a smaller folder.',
+  'batch.undoHint': 'Undo with the command “Undo the last Fix typography in many notes”.',
+  'batch.apply': 'Apply to {count} notes',
 };
 
 export default ko;
