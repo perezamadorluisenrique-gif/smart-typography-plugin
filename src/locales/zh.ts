@@ -95,7 +95,7 @@ const zh: Messages = {
   'setting.folderStatus.name': '生效的文件夹',
   'setting.proHints.name': '显示 Pro 提示',
   'setting.proHints.desc': '偶尔在有用的地方显示一行关于 Typography Pro（付费）的提示，每个位置最多每 14 天一次。固定文本：无网络请求，无跟踪。',
-  'proHint.profile': '用多种语言写作？Typography Pro 为每个文件夹或笔记提供各自的排版配置，支持西班牙语和法语的对话破折号，并可一次修正整个文件夹。',
+  'proHint.profile': '用多种语言写作？Typography Pro 为每个文件夹或笔记提供各自的排版配置，支持西班牙语和法语的对话破折号。',
   'proHint.more': '了解更多',
   'proHint.off': '不再显示',
   'setting.rulesStatus.name': '生效的规则',
@@ -150,6 +150,27 @@ const zh: Messages = {
   'modal.quotes.placeholder': '此笔记的引号',
   'modal.quotes.follow': '沿用文件夹和全局设置（移除该属性）',
   'modal.quotes.straight': '直引号（关闭）',
+
+  // Fix many notes
+  'command.fixMany': 'Fix typography in many notes…',
+  'command.undoFixMany': 'Undo the last “Fix typography in many notes”',
+  'notice.batchDone': 'Typography: fixed {count} notes.',
+  'notice.batchEdited': '{count} were edited since the scan and were left alone.',
+  'notice.undoNothing': 'Typography: there is no batch to undo.',
+  'notice.undoDone': 'Typography: restored {count} notes.',
+  'notice.undoKept': '{count} were edited since and were left as they are.',
+  'batch.title': 'Fix typography in many notes',
+  'batch.intro': 'Pick a folder or the whole vault, look at what would change, untick any note you want to skip, then apply. Code, front matter, links, URLs and math are never touched. You can undo the whole batch.',
+  'batch.scope': 'Where to look',
+  'batch.wholeVault': 'Whole vault',
+  'batch.find': 'Find changes',
+  'batch.scanning': 'Looking at your notes…',
+  'batch.progress': 'Looked at {done} of {total} notes…',
+  'batch.summary': '{notes} notes would change ({lines} lines). {total} notes looked at, {skipped} skipped (typography off or excluded folder).',
+  'batch.more': '…and {count} more lines.',
+  'batch.tooBig': 'This is too much text to keep for undo. Choose a smaller folder.',
+  'batch.undoHint': 'Undo with the command “Undo the last Fix typography in many notes”.',
+  'batch.apply': 'Apply to {count} notes',
 };
 
 export default zh;

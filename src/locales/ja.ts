@@ -100,7 +100,7 @@ const ja: Messages = {
   'setting.folderStatus.name': '有効なフォルダ',
   'setting.proHints.name': 'Pro のヒントを表示',
   'setting.proHints.desc': 'ときどき、役に立つ場面で Typography Pro（有料）についての一行を表示します。場所ごとに14日に1回まで。固定テキストで、通信も追跡もありません。',
-  'proHint.profile': '複数の言語で書いていますか？Typography Pro なら、フォルダーやノートごとに独自の組版プロファイルを設定でき、スペイン語とフランス語の会話ダッシュにも対応し、フォルダー全体を一度に修正できます。',
+  'proHint.profile': '複数の言語で書いていますか？Typography Pro なら、フォルダーやノートごとに独自の組版プロファイルを設定でき、スペイン語とフランス語の会話ダッシュにも対応し。',
   'proHint.more': '詳しく見る',
   'proHint.off': '今後は表示しない',
   'setting.rulesStatus.name': '有効なルール',
@@ -155,6 +155,27 @@ const ja: Messages = {
   'modal.quotes.placeholder': 'このノートの引用符',
   'modal.quotes.follow': 'フォルダ設定と全体設定に従う（プロパティを削除）',
   'modal.quotes.straight': 'ストレート引用符（オフ）',
+
+  // Fix many notes
+  'command.fixMany': 'Fix typography in many notes…',
+  'command.undoFixMany': 'Undo the last “Fix typography in many notes”',
+  'notice.batchDone': 'Typography: fixed {count} notes.',
+  'notice.batchEdited': '{count} were edited since the scan and were left alone.',
+  'notice.undoNothing': 'Typography: there is no batch to undo.',
+  'notice.undoDone': 'Typography: restored {count} notes.',
+  'notice.undoKept': '{count} were edited since and were left as they are.',
+  'batch.title': 'Fix typography in many notes',
+  'batch.intro': 'Pick a folder or the whole vault, look at what would change, untick any note you want to skip, then apply. Code, front matter, links, URLs and math are never touched. You can undo the whole batch.',
+  'batch.scope': 'Where to look',
+  'batch.wholeVault': 'Whole vault',
+  'batch.find': 'Find changes',
+  'batch.scanning': 'Looking at your notes…',
+  'batch.progress': 'Looked at {done} of {total} notes…',
+  'batch.summary': '{notes} notes would change ({lines} lines). {total} notes looked at, {skipped} skipped (typography off or excluded folder).',
+  'batch.more': '…and {count} more lines.',
+  'batch.tooBig': 'This is too much text to keep for undo. Choose a smaller folder.',
+  'batch.undoHint': 'Undo with the command “Undo the last Fix typography in many notes”.',
+  'batch.apply': 'Apply to {count} notes',
 };
 
 export default ja;

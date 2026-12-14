@@ -242,6 +242,18 @@ toolbar.
 With text selected, the editor's right-click menu has **Apply typography to
 the selection**, so a pasted paragraph is one click away from curly quotes.
 
+## Fix many notes at once
+
+The command **Fix typography in many notes…** fixes notes that already exist, a folder or the whole vault in one go:
+
+1. Pick a folder (or the whole vault) and press **Find changes**.
+2. Look at the list: each note shows how many lines would change, and opens to show every line before and after. Untick any note you want to skip.
+3. Press **Apply**. Notes edited since the scan are left alone.
+
+It uses the same engine as typing and **Apply typography**, so code, math, front matter, wikilinks and URLs stay exactly as they are, and notes with `typography: off` or in an excluded folder are skipped. Each note uses its own quotation marks (`typography-quotes`, `lang` or the folder setting). Running it twice changes nothing more.
+
+**Undo:** the command **Undo the last "Fix typography in many notes"** puts back every note of the last batch, except one you edited afterwards (that one is never overwritten). The text kept for undo is stored in `undo.json` inside this plugin's folder in your vault; it never leaves your computer. A batch of more than about 40 million characters cannot be undone, so the window asks for a smaller folder first.
+
 ## Different quotation marks for different notes
 
 If you write in more than one language, the quotation marks can follow the
@@ -406,7 +418,7 @@ them ([#66]).
 
 ## Pro
 
-[Typography Pro](https://perezamadorluisenrique-gif.github.io/pro/typography/) is an optional paid companion (one-time payment, 14-day free trial): profiles that set quotes, dash style and French spacing together for a note, a folder or a `lang`, with Spanish and French dialogue dashes; composing a note, a folder or the whole vault with a preview first and one undo; and an inconsistency check before you publish. Everything described above stays free in this plugin, and this plugin never needs Pro.
+[Typography Pro](https://perezamadorluisenrique-gif.github.io/pro/typography/) is an optional paid companion (one-time payment, 14-day free trial): profiles that set quotes, dash style and French spacing together for a note, a folder or a `lang`, with Spanish and French dialogue dashes; composing a note with its profile applied and an inconsistency check before you publish. Everything described above stays free in this plugin, and this plugin never needs Pro.
 
 | Setting | Default | What it does |
 | --- | --- | --- |

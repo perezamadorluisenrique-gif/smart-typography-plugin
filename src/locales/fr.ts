@@ -106,7 +106,7 @@ const fr: Messages = {
   'setting.folderStatus.name': 'Dossiers utilisés',
   'setting.proHints.name': 'Afficher les conseils Pro',
   'setting.proHints.desc': 'De temps en temps, une ligne sur Typography Pro (payant) là où il serait utile, au plus une fois tous les 14 jours par endroit. Texte fixe : aucun réseau, aucun suivi.',
-  'proHint.profile': 'Vous écrivez en plusieurs langues ? Typography Pro donne à chaque dossier ou note son propre profil typographique, avec les tirets de dialogue espagnols et français, et corrige des dossiers entiers d’un coup.',
+  'proHint.profile': 'Vous écrivez en plusieurs langues ? Typography Pro donne à chaque dossier ou note son propre profil typographique, avec les tirets de dialogue espagnols et français.',
   'proHint.more': 'En savoir plus',
   'proHint.off': 'Ne plus afficher',
   'setting.rulesStatus.name': 'Règles utilisées',
@@ -162,6 +162,27 @@ const fr: Messages = {
   'modal.quotes.placeholder': 'Guillemets de cette note',
   'modal.quotes.follow': 'Suivre le dossier et le réglage global (supprimer la propriété)',
   'modal.quotes.straight': 'Guillemets droits (désactivé)',
+
+  // Fix many notes
+  'command.fixMany': 'Fix typography in many notes…',
+  'command.undoFixMany': 'Undo the last “Fix typography in many notes”',
+  'notice.batchDone': 'Typography: fixed {count} notes.',
+  'notice.batchEdited': '{count} were edited since the scan and were left alone.',
+  'notice.undoNothing': 'Typography: there is no batch to undo.',
+  'notice.undoDone': 'Typography: restored {count} notes.',
+  'notice.undoKept': '{count} were edited since and were left as they are.',
+  'batch.title': 'Fix typography in many notes',
+  'batch.intro': 'Pick a folder or the whole vault, look at what would change, untick any note you want to skip, then apply. Code, front matter, links, URLs and math are never touched. You can undo the whole batch.',
+  'batch.scope': 'Where to look',
+  'batch.wholeVault': 'Whole vault',
+  'batch.find': 'Find changes',
+  'batch.scanning': 'Looking at your notes…',
+  'batch.progress': 'Looked at {done} of {total} notes…',
+  'batch.summary': '{notes} notes would change ({lines} lines). {total} notes looked at, {skipped} skipped (typography off or excluded folder).',
+  'batch.more': '…and {count} more lines.',
+  'batch.tooBig': 'This is too much text to keep for undo. Choose a smaller folder.',
+  'batch.undoHint': 'Undo with the command “Undo the last Fix typography in many notes”.',
+  'batch.apply': 'Apply to {count} notes',
 };
 
 export default fr;
