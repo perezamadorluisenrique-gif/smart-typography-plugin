@@ -521,7 +521,13 @@ export default class SmartTypographyPlugin extends Plugin {
                 to: tr.changes.mapPos(this.range.to, 1),
               };
             }
-            if (!tr.isUserEvent('input.type.compose')) continue;
+            // Only this editor's own composition. A table cell in Live Preview
+            // is an editor of its own, and Obsidian copies what is composed
+            // there to the note's editor with the same user event. The note's
+            // editor is not composing, so it would curl the quote at once,
+            // under the keyboard still at work in the cell, and the keyboard
+            // would then insert its text again (#49). The cell curls it.
+            if (!tr.isUserEvent('input.type.compose') || !update.view.composing) continue;
             tr.changes.iterChangedRanges((_fromA, _toA, fromB, toB) => {
               this.range = this.range
                 ? { from: Math.min(this.range.from, fromB), to: Math.max(this.range.to, toB) }
