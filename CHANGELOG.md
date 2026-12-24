@@ -4,6 +4,10 @@ The release workflow uses the section named after the version being released
 as the release description, so every version needs one. `npm version <x.y.z>`
 renames the `Unreleased` heading below to that version.
 
+## 0.12.2
+
+- Live Preview tables: text typed through an input method that writes apostrophes while it composes, such as Microsoft Pinyin, is no longer repeated in the cell. Composed words with an apostrophe or quotes, as from Gboard or a dead key, are fixed there too (#49).
+
 ## 0.12.1
 
 - New README opening with a short demo, and a clearer description. The README no longer mentions a free trial of the Pro version, which does not exist.
