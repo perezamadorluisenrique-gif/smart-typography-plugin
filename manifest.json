@@ -1,9 +1,9 @@
 {
   "id": "typography-as-you-type",
   "name": "Typography as You Type",
-  "version": "0.12.0",
+  "version": "0.12.1",
   "minAppVersion": "1.3.5",
-  "description": "Converts quotes to curly quotes, dashes to en and em dashes, and periods to an ellipsis as you type. Substitutions keep out of code, math, wikilinks, frontmatter and URLs, and Backspace right afterwards restores exactly what you typed.",
+  "description": "Turn straight quotes, double hyphens and three dots into real typography as you type. Your code stays untouched, and Backspace undoes it.",
   "author": "Siulved54",
   "authorUrl": "https://github.com/perezamadorluisenrique-gif",
   "isDesktopOnly": false

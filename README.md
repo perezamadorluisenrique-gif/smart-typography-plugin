@@ -1,16 +1,31 @@
 # Typography as You Type
 
-[![Latest release](https://img.shields.io/github/v/release/perezamadorluisenrique-gif/smart-typography-plugin?sort=semver)](https://github.com/perezamadorluisenrique-gif/smart-typography-plugin/releases/latest)
-[![Downloads](https://img.shields.io/badge/dynamic/json?logo=obsidian&color=%23483699&label=downloads&query=%24%5B%22typography-as-you-type%22%5D.downloads&url=https%3A%2F%2Fraw.githubusercontent.com%2Fobsidianmd%2Fobsidian-releases%2Fmaster%2Fcommunity-plugin-stats.json)](https://obsidian.md/plugins?id=typography-as-you-type)
-[![CI](https://github.com/perezamadorluisenrique-gif/smart-typography-plugin/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/perezamadorluisenrique-gif/smart-typography-plugin/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/github/license/perezamadorluisenrique-gif/smart-typography-plugin)](LICENSE)
+Your keyboard types straight quotes and double hyphens. Good books and websites don't use them. This fixes them while you write, and leaves your code alone.
+
+[![Install free](https://raw.githubusercontent.com/perezamadorluisenrique-gif/smart-typography-plugin/main/docs/install-free.svg)](https://obsidian.md/plugins?id=typography-as-you-type)
+
+![Typing a sentence: quotes curl, hyphens become a dash and three dots an ellipsis, inline code stays as written, and Backspace brings back what was typed](https://raw.githubusercontent.com/perezamadorluisenrique-gif/smart-typography-plugin/main/docs/cover.gif)
+
+Free and open source, on desktop and mobile. Changed your mind? Backspace puts back exactly what you typed.
+
+## Typography Pro: every language in its own style
+
+[![The same three sentences in English, French and Spanish before and after Typography Pro sets the quotes, dashes and spaces of each language](https://raw.githubusercontent.com/perezamadorluisenrique-gif/smart-typography-plugin/main/docs/pro.png)](https://plugins.bolsterfy.com/plugins/typography-pro?ref=readme-typography-as-you-type)
+
+- **Quotes, dashes and spaces that go together.** US and UK English, Spanish, French and German, chosen per note, folder or language.
+- **French spaces and Spanish dialogue dashes**, on the note in front of you or across the vault, with a preview and undo.
+- **Catch the slips before you publish.** Straight quotes, mixed dashes, double spaces: each with a link to its line.
+
+[![See Typography Pro](https://raw.githubusercontent.com/perezamadorluisenrique-gif/smart-typography-plugin/main/docs/see-pro.svg)](https://plugins.bolsterfy.com/plugins/typography-pro?ref=readme-typography-as-you-type)
+
+**$15, one-time payment.** No subscription: it is yours to keep on up to 3 devices, with a year of updates. For Obsidian on a computer. It adds to the free plugin, so install that one first.
+
+## How it works
 
 Straight quotes become curly ones, `--` becomes an en dash, `...` becomes an
 ellipsis and `->` becomes an arrow, as you type. Nothing is substituted
 inside code, formulas or link targets, and Backspace puts back exactly what
 you typed.
-
-![Typing in Obsidian: quotes curl, dashes, ellipses, arrows and symbols are substituted, inline code is left alone, and Backspace turns an em dash back into three hyphens](https://raw.githubusercontent.com/perezamadorluisenrique-gif/smart-typography-plugin/main/docs/typing.gif)
 
 This is a rebuild rather than a fork. The plugin it replaces,
 [mgmeyers/obsidian-smart-typography][original], has about 170,000 downloads
@@ -19,8 +34,6 @@ specification for this one: the notes below say which issue each behaviour
 answers.
 
 [original]: https://github.com/mgmeyers/obsidian-smart-typography
-
-**Interface languages:** English, 简体中文, 日本語, 한국어, Español, Deutsch, Français, Português (Brasil) and Русский, following Obsidian's language setting. A translation that reads wrong? [Open an issue](https://github.com/perezamadorluisenrique-gif/smart-typography-plugin/issues/new/choose) with the text and what it should say.
 
 ## What it substitutes
 
@@ -418,7 +431,7 @@ them ([#66]).
 
 ## Pro
 
-[Typography Pro](https://perezamadorluisenrique-gif.github.io/pro/typography/) is an optional paid companion (one-time payment, 14-day free trial): profiles that set quotes, dash style and French spacing together for a note, a folder or a `lang`, with Spanish and French dialogue dashes; composing a note with its profile applied and an inconsistency check before you publish. Everything described above stays free in this plugin, and this plugin never needs Pro.
+[Typography Pro](https://plugins.bolsterfy.com/plugins/typography-pro?ref=readme-typography-as-you-type) is an optional paid companion (one-time payment): profiles that set quotes, dash style and French spacing together for a note, a folder or a `lang`, with Spanish and French dialogue dashes; composing a note with its profile applied and an inconsistency check before you publish. Everything described above stays free in this plugin, and this plugin never needs Pro.
 
 | Setting | Default | What it does |
 | --- | --- | --- |
@@ -427,6 +440,11 @@ them ([#66]).
 **Pro tips (static, inside this plugin only).** Typography as You Type shows one line of text about Typography Pro in one place, its own settings tab: right after you change the quotation marks or apply a style preset. It shows at most once every 14 days. The text is fixed and ships with the plugin: nothing is loaded from the internet, nothing is counted or sent, and **Learn more** only opens the Pro page in your browser. **Don't show again** on the tip, or the **Show Pro tips** setting, turns it off for good.
 
 ## Installing
+
+[![Latest release](https://img.shields.io/github/v/release/perezamadorluisenrique-gif/smart-typography-plugin?sort=semver)](https://github.com/perezamadorluisenrique-gif/smart-typography-plugin/releases/latest)
+[![Downloads](https://img.shields.io/badge/dynamic/json?logo=obsidian&color=%23483699&label=downloads&query=%24%5B%22typography-as-you-type%22%5D.downloads&url=https%3A%2F%2Fraw.githubusercontent.com%2Fobsidianmd%2Fobsidian-releases%2Fmaster%2Fcommunity-plugin-stats.json)](https://obsidian.md/plugins?id=typography-as-you-type)
+[![CI](https://github.com/perezamadorluisenrique-gif/smart-typography-plugin/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/perezamadorluisenrique-gif/smart-typography-plugin/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/github/license/perezamadorluisenrique-gif/smart-typography-plugin)](LICENSE)
 
 In Obsidian, open Settings -> Community plugins -> Browse, search for
 Typography as You Type, then install and enable it.
@@ -439,6 +457,8 @@ Settings -> Community plugins.
 [releases]: https://github.com/perezamadorluisenrique-gif/smart-typography-plugin/releases
 
 It needs Obsidian 1.3.5 or newer.
+
+**Interface languages:** English, 简体中文, 日本語, 한국어, Español, Deutsch, Français, Português (Brasil) and Русский, following Obsidian's language setting. A translation that reads wrong? [Open an issue](https://github.com/perezamadorluisenrique-gif/smart-typography-plugin/issues/new/choose) with the text and what it should say.
 
 ## More plugins by Siulved54
 
