@@ -1,7 +1,7 @@
 {
   "id": "typography-as-you-type",
   "name": "Typography as You Type",
-  "version": "0.12.2",
+  "version": "0.12.3",
   "minAppVersion": "1.3.5",
   "description": "Turn straight quotes, double hyphens and three dots into real typography as you type. Your code stays untouched, and Backspace undoes it.",
   "author": "Siulved54",
