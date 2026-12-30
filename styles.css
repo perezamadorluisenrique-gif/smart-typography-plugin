@@ -30,3 +30,9 @@
 .typography-batch-diff { font-family: var(--font-monospace); font-size: var(--font-smaller); padding-left: 1.5em; white-space: pre-wrap; }
 .typography-batch-before { color: var(--text-error); }
 .typography-batch-after { color: var(--text-success); }
+
+/* Settings */
+.setting-item.typography-tip-row:empty { display: none; }
+/* On a phone the preset buttons ran off the screen in one line. */
+.is-phone .modal .typography-presets .setting-item-control { flex-wrap: wrap; justify-content: flex-start; }
+.is-phone .modal .typography-presets .setting-item-control button { flex: 1 1 auto; width: auto; }
