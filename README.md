@@ -504,7 +504,7 @@ All of them are in the community directory: Settings -> Community plugins ->
 Browse, then search for the name. Demos and install links for every one:
 [the catalog](https://perezamadorluisenrique-gif.github.io/catalog/).
 
-### Pro
+### Pro and templates
 
 Optional paid extras, one-time payment. Everything in the free plugins stays free.
 
@@ -514,7 +514,8 @@ Optional paid extras, one-time payment. Everything in the free plugins stays fre
 - [Typography Pro](https://perezamadorluisenrique-gif.github.io/pro/typography/): Your own typography profiles and dialogue dashes for Typography as You Type.
 - [Text Case Pro](https://perezamadorluisenrique-gif.github.io/pro/text-case/): Vault-wide find and replace and per-folder recipes for Text Case.
 - [Dataview to Bases Pro](https://perezamadorluisenrique-gif.github.io/pro/dataview-to-bases/): Fixes property types and checks the values before you switch to Bases.
-- [Writer bundle](https://perezamadorluisenrique-gif.github.io/pro/bundles/writer/): Typography Pro and Text Case Pro together.
+- [KDP Book Vault](https://perezamadorluisenrique-gif.github.io/pro/kdp-book-vault/): A ready-made book vault for Book Studio, with two sample books.
+- [Thesis and Report Vault](https://perezamadorluisenrique-gif.github.io/pro/thesis-vault/): A thesis and report vault numbered with Section Numbering.
 
 Follow new plugins and updates on X: [@luenpereza](https://x.com/luenpereza)
 
