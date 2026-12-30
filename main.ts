@@ -798,6 +798,8 @@ class SmartTypographySettingTab extends PluginSettingTab {
         searchable: false,
         render: (setting: Setting) => {
           this.tipHost = setting.settingEl;
+          // Obsidian clears the inline style `hide()` sets, so the stylesheet hides the empty row.
+          setting.setClass('typography-tip-row');
           this.drawProTip();
           return () => {
             this.tipHost = null;
@@ -977,6 +979,7 @@ class SmartTypographySettingTab extends PluginSettingTab {
   }
 
   private stylePresetButtons(setting: Setting): void {
+    setting.setClass('typography-presets');
     for (const preset of STYLE_PRESETS) {
       setting.addButton((button) =>
         button.setButtonText(preset.label).onClick(() => void this.applyStyle(preset)),
@@ -997,6 +1000,7 @@ class SmartTypographySettingTab extends PluginSettingTab {
   }
 
   private presetButtons(setting: Setting): void {
+    setting.setClass('typography-presets');
     for (const preset of PRESETS) {
       setting.addButton((button) =>
         button.setButtonText(preset.label).onClick(() => void this.addPreset(preset)),
